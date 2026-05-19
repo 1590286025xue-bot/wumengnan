@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To 吴梦楠</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a1e 0%, #2d1b3d 30%, #1a0a2e 70%, #0d0a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== Stars ===== */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== Card ===== */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 182, 193, 0.25);
+            border-radius: 32px;
+            padding: 48px 40px 40px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                        0 0 80px rgba(255, 105, 180, 0.08);
+            animation: fadeUp 1.2s ease-out;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hearts-decoration {
+            font-size: 28px;
+            letter-spacing: 8px;
+            opacity: 0.6;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f9a8d4, #f472b6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 15px;
+            letter-spacing: 6px;
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(244, 114, 182, 0.6), transparent);
+            margin: 0 auto 28px;
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .message .highlight {
+            color: #f9a8d4;
+            font-weight: 600;
+        }
+
+        .signature {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        /* ===== Floating Hearts ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -40px;
+            font-size: 18px;
+            animation: floatHeart linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ===== Button ===== */
+        .btn-reveal {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            color: #f9a8d4;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 2px;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-reveal:hover {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(236, 72, 153, 0.35));
+            border-color: rgba(244, 114, 182, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(244, 114, 182, 0.2);
+        }
+
+        .secret-message {
+            margin-top: 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease, opacity 0.8s ease;
+            opacity: 0;
+        }
+
+        .secret-message.show {
+            max-height: 200px;
+            opacity: 1;
+        }
+
+        .secret-message p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+            line-height: 1.8;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            margin-top: 32px;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars Canvas -->
+    <canvas id="stars"></canvas>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <!-- Card -->
+    <div class="card">
+        <div class="hearts-decoration">&#x2661; &#x2661; &#x2661;</div>
+
+        <h1>吴梦楠</h1>
+        <p class="subtitle">TO MY DEAREST</p>
+
+        <div class="divider"></div>
+
+        <div class="message">
+            从见到你的那一刻起，<br>
+            世界就变得<span class="highlight">不一样</span>了。<br><br>
+            你像夜晚的<span class="highlight">星光</span>，<br>
+            温柔又明亮。
+        </div>
+
+        <div class="signature">— 送给特别的你</div>
+
+        <button class="btn-reveal" onclick="revealMessage()">点开看看 &#x2661;</button>
+
+        <div class="secret-message" id="secretMessage">
+            <p>
+                &#x2728; 想和你一起，<br>
+                看遍每一个日出和日落 &#x2728;
+            </p>
+        </div>
+
+        <div class="footer">made with &#x2661;</div>
+    </div>
+
+    <script>
+        // ===== Stars =====
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const stars = [];
+        for (let i = 0; i < 200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.5 + 0.3,
+                a: Math.random(),
+                da: (Math.random() - 0.5) * 0.02,
+            });
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.a += s.da;
+                if (s.a > 1 || s.a < 0.2) s.da *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        // ===== Floating Hearts =====
+        const container = document.getElementById('heartsContainer');
+        const heartSymbols = ['&#x2661;', '&#x2665;', '&#x2728;'];
+
+        function createHeart() {
+            const el = document.createElement('div');
+            el.className = 'heart';
+            el.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (Math.random() * 20 + 12) + 'px';
+            el.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            el.style.animationDelay = '0s';
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 18000);
+        }
+
+        setInterval(createHeart, 1200);
+        for (let i = 0; i < 5; i++) setTimeout(createHeart, i * 300);
+
+        // ===== Reveal Button =====
+        function revealMessage() {
+            const el = document.getElementById('secretMessage');
+            el.classList.toggle('show');
+
+            // Burst hearts on click
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
